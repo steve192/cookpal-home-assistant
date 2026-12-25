@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecter CookPal",
+        "description": "Crée une clé d’API dans l’app CookPal, sous Réglages > Clés d’API, et coche au moins « Lire les listes de courses ». Coche aussi « Ajouter, cocher et retirer des articles » si Home Assistant doit pouvoir modifier la liste.",
+        "data": {
+          "url": "Serveur",
+          "api_key": "Clé d’API"
+        },
+        "data_description": {
+          "url": "L’adresse de ton serveur CookPal. Garde la valeur par défaut, sauf si tu as ton propre serveur.",
+          "api_key": "Commence par cpk_. CookPal ne l’affiche qu’une fois, juste après sa création."
+        }
+      },
+      "lists": {
+        "title": "Listes de courses",
+        "description": "Choisis les listes à afficher comme listes de tâches. Tu pourras changer ça plus tard.",
+        "data": {
+          "lists": "Listes"
+        }
+      },
+      "reauth_confirm": {
+        "title": "CookPal a besoin d’une nouvelle clé d’API",
+        "description": "La clé d’API pour {url} ne marche plus : elle a été révoquée, ou le compte ne peut plus se connecter. Crée une nouvelle clé pour le même compte dans l’app CookPal.",
+        "data": {
+          "api_key": "Clé d’API"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Aucun serveur CookPal joignable à cette adresse.",
+      "invalid_auth": "La clé d’API n’est pas valable. Elle a peut-être été révoquée.",
+      "api_keys_disabled": "Ce serveur CookPal n’accepte pas les clés d’API.",
+      "missing_scope": "La clé d’API ne peut pas lire les listes de courses. Crées-en une en cochant « Lire les listes de courses »."
+    },
+    "abort": {
+      "already_configured": "Ce compte CookPal est déjà connecté.",
+      "reauth_successful": "La nouvelle clé d’API marche.",
+      "wrong_account": "Cette clé d’API appartient à un autre compte CookPal."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Listes de courses",
+        "description": "Choisis les listes à afficher comme listes de tâches.",
+        "data": {
+          "lists": "Listes"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "Impossible de joindre CookPal pour lire tes listes. Réessaie plus tard."
+    }
+  },
+  "entity": {
+    "todo": {
+      "default_list": {
+        "name": "Liste de courses"
+      },
+      "household_default_list": {
+        "name": "Liste de courses {household}"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "CookPal n’accepte plus la clé d’API. Configure-en une nouvelle là où Home Assistant le demande."
+    },
+    "read_only": {
+      "message": "La clé d’API peut seulement lire cette liste."
+    },
+    "update_failed": {
+      "message": "CookPal n’a pas pu enregistrer la modification : {error}"
+    }
+  },
+  "issues": {
+    "list_gone": {
+      "title": "Une liste de courses CookPal a disparu",
+      "description": "Une liste de courses choisie pour {entry} a été supprimée, ou tu as quitté le foyer auquel elle appartenait. Ouvre les options de l’intégration et choisis de nouveau tes listes."
+    }
+  }
+}
