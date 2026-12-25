@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "CookPal verbinden",
-        "description": "Erstelle in der CookPal-App unter Einstellungen > API-Schlüssel einen Schlüssel und kreuze mindestens \"Einkaufslisten lesen\" an. Kreuze auch \"Einträge hinzufügen, abhaken und entfernen\" an, wenn Home Assistant die Liste ändern soll.",
+        "description": "Erstelle in der CookPal-App unter Mehr > API-Schlüssel einen Schlüssel und kreuze mindestens \"Einkaufslisten lesen\" an. Kreuze auch \"Einträge hinzufügen, abhaken und entfernen\" an, wenn Home Assistant die Liste ändern soll.",
         "data": {
           "url": "Server",
           "api_key": "API-Schlüssel"

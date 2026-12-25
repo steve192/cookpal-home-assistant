@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connect CookPal",
-        "description": "Create an API key in the CookPal app under Settings > API keys and tick at least \"Read shopping lists\". Tick \"Add, tick off and remove items\" too if Home Assistant should change the list.",
+        "description": "Create an API key in the CookPal app under More > API keys and tick at least \"Read shopping lists\". Tick \"Add, tick off and remove items\" too if Home Assistant should change the list.",
         "data": {
           "url": "Server",
           "api_key": "API key"

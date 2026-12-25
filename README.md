@@ -15,7 +15,7 @@ Requires Home Assistant 2026.3 or newer.
 
 ## Setup
 
-1. In the CookPal app, open **Settings > API keys** and create a key. Tick **Read shopping lists**, and **Add, tick off and remove items** if Home Assistant should change the list. Copy the key; it is shown only once.
+1. In the CookPal app, open **More > API keys** and create a key. Tick **Read shopping lists**, and **Add, tick off and remove items** if Home Assistant should change the list. Copy the key; it is shown only once.
 2. Add the integration:
 
    [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=cookpal)

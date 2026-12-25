@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Connecter CookPal",
-        "description": "Crée une clé d’API dans l’app CookPal, sous Réglages > Clés d’API, et coche au moins « Lire les listes de courses ». Coche aussi « Ajouter, cocher et retirer des articles » si Home Assistant doit pouvoir modifier la liste.",
+        "description": "Crée une clé d’API dans l’app CookPal, sous Plus > Clés d’API, et coche au moins « Lire les listes de courses ». Coche aussi « Ajouter, cocher et retirer des articles » si Home Assistant doit pouvoir modifier la liste.",
         "data": {
           "url": "Serveur",
           "api_key": "Clé d’API"
