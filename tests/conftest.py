@@ -5,8 +5,8 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.cookpal.const import CONF_LISTS, DOMAIN
 
@@ -44,11 +44,6 @@ def item(item_id: str, name: str, **fields: Any) -> dict[str, Any]:
         "version": 1,
         **fields,
     }
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Lets Home Assistant load custom_components/cookpal."""
 
 
 def mock_server(
