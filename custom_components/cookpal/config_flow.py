@@ -53,6 +53,10 @@ async def _check_key(hass: HomeAssistant, url: str, api_key: str) -> tuple[Cookp
     return client, key
 
 
+def _unique_id(url: str, key: dict[str, Any]) -> str:
+    return f"{url}#{key['accountId']}"
+
+
 def _list_options(lists: list[dict[str, Any]]) -> list[SelectOptionDict]:
     def label(shopping_list: dict[str, Any]) -> str:
         household = shopping_list.get("householdName")
@@ -75,7 +79,7 @@ def _lists_schema(lists: list[dict[str, Any]], picked: list[str]) -> vol.Schema:
 class CookpalConfigFlow(ConfigFlow, domain=DOMAIN):
     """Server and key first, then which lists to show."""
 
-    VERSION = 1
+    VERSION = 2
 
     def __init__(self) -> None:
         self._data: dict[str, Any] = {}
@@ -95,7 +99,7 @@ class CookpalConfigFlow(ConfigFlow, domain=DOMAIN):
             except CookpalError:
                 errors["base"] = "cannot_connect"
             else:
-                await self.async_set_unique_id(f"{url}#{key['accountId']}")
+                await self.async_set_unique_id(_unique_id(url, key))
                 self._abort_if_unique_id_configured()
                 self._data = {CONF_URL: url, CONF_API_KEY: user_input[CONF_API_KEY]}
                 self._owner = key.get("owner", "")
@@ -134,21 +138,49 @@ class CookpalConfigFlow(ConfigFlow, domain=DOMAIN):
         entry = self._get_reauth_entry()
         errors: dict[str, str] = {}
         if user_input is not None:
-            url = entry.data[CONF_URL]
             try:
-                _client, key = await _check_key(self.hass, url, user_input[CONF_API_KEY])
+                return await self._async_reconnect(entry, entry.data[CONF_URL], user_input[CONF_API_KEY])
             except CannotConnect as error:
                 errors["base"] = error.error
-            else:
-                await self.async_set_unique_id(f"{url}#{key['accountId']}")
-                self._abort_if_unique_id_mismatch(reason="wrong_account")
-                return self.async_update_reload_and_abort(entry, data_updates={CONF_API_KEY: user_input[CONF_API_KEY]})
 
         return self.async_show_form(
             step_id="reauth_confirm",
             data_schema=vol.Schema({vol.Required(CONF_API_KEY): KEY_SELECTOR}),
             description_placeholders={"url": entry.data[CONF_URL]},
             errors=errors,
+        )
+
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """A new address, a new key, or both, for the same account."""
+        entry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            url = normalize_url(user_input[CONF_URL])
+            try:
+                return await self._async_reconnect(entry, url, user_input.get(CONF_API_KEY) or entry.data[CONF_API_KEY])
+            except CannotConnect as error:
+                errors["base"] = error.error
+
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                vol.Schema({vol.Required(CONF_URL): str, vol.Optional(CONF_API_KEY): KEY_SELECTOR}),
+                {CONF_URL: (user_input or entry.data)[CONF_URL]},
+            ),
+            errors=errors,
+        )
+
+    async def _async_reconnect(self, entry: CookpalConfigEntry, url: str, api_key: str) -> ConfigFlowResult:
+        """Stores the address and key once they are known to reach the entry's own account."""
+        _client, key = await _check_key(self.hass, url, api_key)
+        # Compared at the old address, so that only another account is a mismatch.
+        await self.async_set_unique_id(_unique_id(entry.data[CONF_URL], key))
+        self._abort_if_unique_id_mismatch(reason="wrong_account")
+        if url != entry.data[CONF_URL]:
+            await self.async_set_unique_id(_unique_id(url, key))
+            self._abort_if_unique_id_configured()
+        return self.async_update_reload_and_abort(
+            entry, unique_id=self.unique_id, data_updates={CONF_URL: url, CONF_API_KEY: api_key}
         )
 
     @staticmethod

@@ -17,8 +17,8 @@ from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, SCOPE_SHOPPING_WRITE
-from .coordinator import CookpalConfigEntry, CookpalListCoordinator, Item
+from .const import SCOPE_SHOPPING_WRITE
+from .coordinator import CookpalConfigEntry, CookpalListCoordinator, Item, device_identifier, list_unique_id
 from .quick_add import parse_quick_add, tidy_name
 
 PARALLEL_UPDATES = 0
@@ -49,9 +49,9 @@ class CookpalTodoList(CoordinatorEntity[CookpalListCoordinator], TodoListEntity)
         super().__init__(coordinator)
         entry = coordinator.config_entry
         shopping_list = coordinator.shopping_list
-        self._attr_unique_id = f"{entry.unique_id}_{coordinator.list_id}"
+        self._attr_unique_id = list_unique_id(entry, coordinator.list_id)
         self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, str(entry.unique_id))},
+            identifiers={device_identifier(entry)},
             name="CookPal",
             manufacturer="CookPal",
             entry_type=DeviceEntryType.SERVICE,

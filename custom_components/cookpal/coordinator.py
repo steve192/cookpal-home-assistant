@@ -119,6 +119,16 @@ class CookpalListCoordinator(DataUpdateCoordinator[dict[str, Item]]):
         report_list_gone(self.hass, self.config_entry, self.list_id)
 
 
+def list_unique_id(entry: ConfigEntry, list_id: int | str) -> str:
+    """The list's entity. Not from the entry's unique id, which changes with the server's address."""
+    return f"{entry.entry_id}_{list_id}"
+
+
+def device_identifier(entry: ConfigEntry) -> tuple[str, str]:
+    """The one device all lists of an account belong to."""
+    return (DOMAIN, entry.entry_id)
+
+
 def list_gone_issue_id(entry: ConfigEntry, list_id: int) -> str:
     """One repair issue per picked list that no longer exists."""
     return f"list_gone_{entry.entry_id}_{list_id}"

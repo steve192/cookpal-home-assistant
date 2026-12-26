@@ -24,6 +24,8 @@ Requires Home Assistant 2026.3 or newer.
 
 To show other lists later, open the integration and choose **Configure**. If you revoke the key in the app, Home Assistant asks for a new one.
 
+If your server moves to a new address, or you want to use another key, open the integration, then the three-dot menu of your CookPal account, and choose **Reconfigure**. The key has to belong to the same CookPal account.
+
 ## How items map
 
 | CookPal | Home Assistant |
