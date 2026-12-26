@@ -49,22 +49,25 @@ def item(item_id: str, name: str, **fields: Any) -> dict[str, Any]:
 def mock_server(
     aioclient_mock: AiohttpClientMocker,
     *,
+    url: str = URL,
+    account_id: int = ACCOUNT_ID,
     scopes: tuple[str, ...] = ("shopping:read", "shopping:write"),
     items: list[dict[str, Any]] | None = None,
     api_keys_enabled: bool = True,
 ) -> None:
     """Answers every call the integration makes, with the own list holding the given items."""
-    aioclient_mock.get(f"{API}/instance", json={"apiKeysEnabled": api_keys_enabled})
+    api = f"{url}/api/v1"
+    aioclient_mock.get(f"{api}/instance", json={"apiKeysEnabled": api_keys_enabled})
     aioclient_mock.get(
-        f"{API}/api-keys/current",
-        json={"id": 1, "name": "Home Assistant", "scopes": list(scopes), "accountId": ACCOUNT_ID, "owner": "Anna"},
+        f"{api}/api-keys/current",
+        json={"id": 1, "name": "Home Assistant", "scopes": list(scopes), "accountId": account_id, "owner": "Anna"},
     )
-    aioclient_mock.get(f"{API}/shopping/lists", json=LISTS)
-    aioclient_mock.get(f"{API}/shopping/vocabulary", json={"tiles": [], "unitWords": ["kg", "l", "g"]})
+    aioclient_mock.get(f"{api}/shopping/lists", json=LISTS)
+    aioclient_mock.get(f"{api}/shopping/vocabulary", json={"tiles": [], "unitWords": ["kg", "l", "g"]})
     changes = {"version": 2, "full": True, "items": items or []}
-    aioclient_mock.get(f"{API}/shopping/lists/{OWN_LIST}/changes", json=changes)
-    aioclient_mock.get(f"{API}/shopping/lists/{HOUSEHOLD_LIST}/changes", json={"version": 0, "full": True, "items": []})
-    aioclient_mock.post(f"{API}/shopping/lists/{OWN_LIST}/ops", json={"version": 3, "full": False, "items": []})
+    aioclient_mock.get(f"{api}/shopping/lists/{OWN_LIST}/changes", json=changes)
+    aioclient_mock.get(f"{api}/shopping/lists/{HOUSEHOLD_LIST}/changes", json={"version": 0, "full": True, "items": []})
+    aioclient_mock.post(f"{api}/shopping/lists/{OWN_LIST}/ops", json={"version": 3, "full": False, "items": []})
 
 
 @pytest.fixture
@@ -72,6 +75,7 @@ def config_entry() -> MockConfigEntry:
     """An entry showing the own list."""
     return MockConfigEntry(
         domain=DOMAIN,
+        version=2,
         title="CookPal (Anna)",
         unique_id=f"{URL}#{ACCOUNT_ID}",
         data={"url": URL, "api_key": KEY},

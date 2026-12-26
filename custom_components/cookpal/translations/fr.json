@@ -26,6 +26,18 @@
         "data": {
           "api_key": "Clé d’API"
         }
+      },
+      "reconfigure": {
+        "title": "Changer le serveur ou la clé d’API",
+        "description": "Indique ici la nouvelle adresse de ton serveur CookPal, ou passe à une autre clé d’API pour le même compte.",
+        "data": {
+          "url": "Serveur",
+          "api_key": "Clé d’API"
+        },
+        "data_description": {
+          "url": "L’adresse de ton serveur CookPal.",
+          "api_key": "Laisse ce champ vide pour garder la clé actuelle."
+        }
       }
     },
     "error": {
@@ -37,6 +49,7 @@
     "abort": {
       "already_configured": "Ce compte CookPal est déjà connecté.",
       "reauth_successful": "La nouvelle clé d’API marche.",
+      "reconfigure_successful": "CookPal est connecté avec les nouveaux réglages.",
       "wrong_account": "Cette clé d’API appartient à un autre compte CookPal."
     }
   },
